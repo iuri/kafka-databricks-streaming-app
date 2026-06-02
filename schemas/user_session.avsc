@@ -1,0 +1,20 @@
+{
+  "type": "record",
+  "name": "UserSession",
+  "namespace": "com.company.ecommerce",
+  "doc": "Session lifecycle events emitted by the session service",
+  "fields": [
+    {"name": "session_id",       "type": "string"},
+    {"name": "user_id",          "type": ["null", "string"], "default": null},
+    {"name": "session_state",    "type": {"type": "enum", "name": "SessionState",
+                                   "symbols": ["started", "active", "expired", "closed"]}},
+    {"name": "started_at",       "type": "long",  "doc": "Epoch millis"},
+    {"name": "last_activity_at", "type": "long"},
+    {"name": "device_type",      "type": ["null", "string"], "default": null},
+    {"name": "geo_country",      "type": ["null", "string"], "default": null},
+    {"name": "geo_city",         "type": ["null", "string"], "default": null},
+    {"name": "utm_source",       "type": ["null", "string"], "default": null},
+    {"name": "utm_medium",       "type": ["null", "string"], "default": null},
+    {"name": "utm_campaign",     "type": ["null", "string"], "default": null}
+  ]
+}

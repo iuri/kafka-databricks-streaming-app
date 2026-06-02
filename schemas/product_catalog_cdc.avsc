@@ -1,0 +1,27 @@
+{
+  "type": "record",
+  "name": "ProductCatalogCDC",
+  "namespace": "com.company.ecommerce",
+  "doc": "Debezium CDC envelope for product catalog changes from OLTP DB",
+  "fields": [
+    {"name": "op",          "type": {"type": "enum", "name": "CDCOperation",
+                              "symbols": ["c", "u", "d", "r"]},
+                            "doc": "c=create, u=update, d=delete, r=read(snapshot)"},
+    {"name": "ts_ms",       "type": "long",   "doc": "Debezium source timestamp millis"},
+    {"name": "transaction_id", "type": ["null", "string"], "default": null},
+    {"name": "before",      "type": ["null", {
+      "type": "record", "name": "ProductRecord",
+      "fields": [
+        {"name": "product_id",   "type": "string"},
+        {"name": "sku",          "type": "string"},
+        {"name": "name",         "type": "string"},
+        {"name": "category",     "type": "string"},
+        {"name": "price",        "type": "double"},
+        {"name": "stock_qty",    "type": "int"},
+        {"name": "is_active",    "type": "boolean"},
+        {"name": "updated_at",   "type": "long"}
+      ]
+    }], "default": null},
+    {"name": "after",       "type": ["null", "ProductRecord"], "default": null}
+  ]
+}

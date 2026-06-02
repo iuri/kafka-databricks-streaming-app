@@ -1,0 +1,25 @@
+{
+  "type": "record",
+  "name": "WebsiteEvent",
+  "namespace": "com.company.ecommerce",
+  "doc": "Captures all website interaction events: search, page_view, add_to_cart, checkout_started, wishlist_add",
+  "fields": [
+    {"name": "event_id",        "type": "string",  "doc": "UUID v4 — used for deduplication"},
+    {"name": "event_type",      "type": {"type": "enum", "name": "EventType",
+                                  "symbols": ["search", "page_view", "add_to_cart", "checkout_started", "wishlist_add"]}},
+    {"name": "event_timestamp", "type": "long",    "doc": "Epoch millis (client-side, high-res)"},
+    {"name": "user_id",         "type": ["null", "string"], "default": null, "doc": "Authenticated user UUID; null if anonymous"},
+    {"name": "session_id",      "type": "string",  "doc": "Browser/app session UUID"},
+    {"name": "device_fingerprint", "type": "string"},
+    {"name": "product_id",      "type": ["null", "string"], "default": null},
+    {"name": "sku",             "type": ["null", "string"], "default": null},
+    {"name": "quantity",        "type": ["null", "int"],    "default": null},
+    {"name": "price",           "type": ["null", "double"], "default": null},
+    {"name": "search_query",    "type": ["null", "string"], "default": null},
+    {"name": "search_filters",  "type": {"type": "map", "values": "string"}, "default": {}},
+    {"name": "page_url",        "type": ["null", "string"], "default": null},
+    {"name": "referrer_url",    "type": ["null", "string"], "default": null},
+    {"name": "user_agent",      "type": ["null", "string"], "default": null},
+    {"name": "ip_address",      "type": ["null", "string"], "default": null}
+  ]
+}
